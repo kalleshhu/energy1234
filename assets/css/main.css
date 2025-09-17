@@ -1113,7 +1113,7 @@ section,
 /* 🌿 Hero Section - Corporate Inspired */
 .hero {
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
   position: relative;
   padding: 100px 20px; /* Top & Bottom space with horizontal padding */
   display: flex;
@@ -1199,6 +1199,7 @@ section,
 /* Optional: Add fine-tuned breakpoints for tighter control */
 @media (max-width: 768px) {
   .hero {
+    height: 60vh;
     padding: 80px 15px;
   }
 
