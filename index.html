@@ -651,6 +651,42 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
+
+   <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+      const body = document.body;
+
+      function mobileNavToggle() {
+        console.log('Hamburger clicked!');
+        body.classList.toggle('mobile-nav-active');
+
+        if (body.classList.contains('mobile-nav-active')) {
+          mobileNavToggleBtn.classList.remove('bi-list');
+          mobileNavToggleBtn.classList.add('bi-x');
+        } else {
+          mobileNavToggleBtn.classList.remove('bi-x');
+          mobileNavToggleBtn.classList.add('bi-list');
+        }
+      }
+
+      if (mobileNavToggleBtn) {
+        mobileNavToggleBtn.addEventListener('click', mobileNavToggle);
+      }
+
+      document.querySelectorAll('#navmenu .toggle-dropdown').forEach(dropdown => {
+        dropdown.addEventListener('click', function (e) {
+          e.preventDefault();
+          console.log('Dropdown clicked!');
+          this.parentNode.classList.toggle('active');
+          e.stopImmediatePropagation();
+        });
+      });
+    });
+  </script>
+
+  
+
 </body>
 
 </html>

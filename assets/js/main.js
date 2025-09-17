@@ -108,42 +108,42 @@ document.addEventListener('DOMContentLoaded', function () {
   /**
    * Mobile nav toggle
    */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
-  const body = document.querySelector('body');
+//   const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+//   const body = document.querySelector('body');
 
-  function mobileNavToggle() {
-    console.log("Hamburger clicked!"); // Debugging
-    body.classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
+//   function mobileNavToggle() {
+//     console.log("Hamburger clicked!"); // Debugging
+//     body.classList.toggle('mobile-nav-active');
+//     mobileNavToggleBtn.classList.toggle('bi-list');
+//     mobileNavToggleBtn.classList.toggle('bi-x');
 
-    // Ensure menu becomes visible immediately
-    const navMenu = document.querySelector('.navmenu');
-    if (body.classList.contains('mobile-nav-active')) {
-      navMenu.style.display = "block";
-    } else {
-      navMenu.style.display = "none";
-    }
-  }
+//     // Ensure menu becomes visible immediately
+//     const navMenu = document.querySelector('.navmenu');
+//     if (body.classList.contains('mobile-nav-active')) {
+//       navMenu.style.display = "block";
+//     } else {
+//       navMenu.style.display = "none";
+//     }
+//   }
 
-  if (mobileNavToggleBtn) {
-    mobileNavToggleBtn.addEventListener('click', mobileNavToggle);
-  }
+//   if (mobileNavToggleBtn) {
+//     mobileNavToggleBtn.addEventListener('click', mobileNavToggle);
+//   }
 
 
 
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(dropdown => {
-    dropdown.addEventListener('click', function (e) {
-      e.preventDefault();
-      console.log("Dropdown clicked!"); // Debugging
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
-  });
+//   /**
+//    * Toggle mobile nav dropdowns
+//    */
+//   document.querySelectorAll('.navmenu .toggle-dropdown').forEach(dropdown => {
+//     dropdown.addEventListener('click', function (e) {
+//       e.preventDefault();
+//       console.log("Dropdown clicked!"); // Debugging
+//       this.parentNode.classList.toggle('active');
+//       this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
+//       e.stopImmediatePropagation();
+//     });
+//   });
 });
 
    /**
