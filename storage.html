@@ -64,33 +64,7 @@
       
       <nav id="navmenu" class="navmenu">
         <ul>
-         
-          <li class="dropdown"><a href="#"><span>Projects</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#" onclick="showTable('GovernmentProjects')">Government Projects</a></li>
-              <li><a href="#" onclick="showTable('PrivateProjects')">Private Projects</a></li>
-              <li><a href="#" onclick="showTable('OngoingProjects')">On-Going Projects</a></li>
-          </ul>
-          </li>
-
-          <!-- Modal (Glassmorphism Popup) -->
-            <div id="popupModal" class="modal">
-                <div class="modal-content">
-                      <span class="close" onclick="closeModal()">&times;</span>
-                      <h3 id="tableTitle"></h3>
-                      <table class="table table-bordered">
-                          <thead>
-                              <tr>
-                                  <th>Customer Name</th>
-                                  <th>Nature of Work</th>
-                                  <th>Work Location</th>
-                                  <th>Year of Work</th>
-                              </tr>
-                          </thead>
-                          <tbody id="tableBody"></tbody>
-                      </table>
-                </div>
-            </div>
+          <li><a href="projects.html">Projects</a></li>
             <li class="dropdown"><a href="#"><span>Power Solutions</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
               <ul>
                 <li><a href="solar.html">Solar PV Systems</a></li>
@@ -122,6 +96,11 @@
                   <li><a href="storage.html">Energy Storage Analysis</a></li>
                 </ul>
               </li>
+              <li><a href="contact.html" id="contact-link">Contact</a></li>
+
+            </ul>
+            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+          </nav>
         
         <div class="search-container">
           <input type="text" class="search-input" placeholder="Search...">
@@ -132,41 +111,60 @@
 
     </div>
   </header>
+  <main>
+
+  
+  <section>
   <div class="energy-container">
-    <h2>Energy Storage Roadmap for India (2019-2032)</h2>
-    
+    <h2>Energy Storage Roadmap for India (2019–2032)</h2>
+  
     <div class="energy-section">
-        <h3>India’s Energy Transition Goals</h3>
-        <p>India aims to achieve 500 GW of renewable energy by 2030, requiring robust energy storage solutions for grid stability.</p>
+      <h3>India’s Energy Transition Goals</h3>
+      <p>India aims to reach 500 GW of non-fossil fuel-based power capacity by 2030 and achieve net-zero emissions by 2070. As of March 2023, 43% of installed capacity comes from non-fossil sources, and this number is rapidly increasing to meet international climate goals.</p>
     </div>
-
+  
     <div class="energy-section">
-        <h3>Why Energy Storage?</h3>
-        <p>Storage is essential for balancing power loads, supporting electric vehicles (EVs), and ensuring grid stability with renewable energy integration.</p>
+      <h3>Why Energy Storage?</h3>
+      <p>Energy storage plays a critical role in stabilizing the grid, integrating variable renewable energy like solar and wind, and supporting the rise of electric vehicles (EVs). It helps manage peak loads, enhance reliability, and improve overall energy security.</p>
     </div>
-
+  
     <div class="energy-section">
-        <h3>Market Potential</h3>
-        <p>By 2025, India will need 9.4 GWh of energy storage for rooftop solar PV alone, with increasing demand from EVs and industrial sectors.</p>
+      <h3>Market Potential</h3>
+      <p>India is projected to need 27 GW (108 GWh) of battery storage and 10 GW of pumped hydro storage by 2029–30. Rooftop solar, EVs, and industrial backup systems are expected to drive exponential demand for storage solutions across the country.</p>
     </div>
-
+  
     <div class="energy-section">
-        <h3>Technology & Innovation</h3>
-        <p>Key technologies include Lithium-ion Batteries (LiB), Battery Energy Storage Systems (BESS), and Vehicle-to-Grid (V2G) solutions.</p>
+      <h3>Technology & Innovation</h3>
+      <p>Key technologies driving energy storage in India include Lithium-ion batteries, Battery Energy Storage Systems (BESS), and advanced solutions like Vehicle-to-Grid (V2G) and hydrogen-based storage. These technologies are essential to scale storage capacity and improve efficiency.</p>
     </div>
-
+  
     <div class="energy-section">
-        <h3>Government Policies & Incentives</h3>
-        <p>The National Energy Storage Mission (NESM) supports storage deployment through financial incentives and regulatory frameworks.</p>
+      <h3>Government Policies & Incentives</h3>
+      <p>The National Energy Storage Mission (NESM), under the Ministry of Power, promotes energy storage through policy support, subsidies, and regulatory reforms. The 2019 "Transformative Mobility and Battery Storage" program further supports EV-linked storage development.</p>
     </div>
-
+  
     <div class="energy-section">
-        <h3>Investment & Business Opportunities</h3>
-        <p>Energy storage enables peak shaving, frequency regulation, and demand response, opening new revenue streams.</p>
+      <h3>Investment & Business Opportunities</h3>
+      <p>India’s energy storage market offers lucrative investment opportunities in grid-scale storage, EV charging infrastructure, manufacturing of battery components, and ancillary services such as peak shaving and frequency regulation.</p>
     </div>
-</div>
-<div class="estimate-container">
-  <h2>Energy Storage Estimations for MV/LV Grid (MWh)</h2>
+  
+    <div class="energy-section">
+      <h3>Sources</h3>
+      <ul>
+        <li><a href="https://www.niti.gov.in/sites/default/files/2019-10/ISGF-Report-on-Energy-Storage-System-%28ESS%29-Roadmap-for-India-2019-2032.pdf" target="_blank">ISGF Energy Storage Roadmap 2019–2032 (NITI Aayog)</a></li>
+        <li><a href="https://www.statista.com/statistics/383646/consumption-of-electricity-in-india/" target="_blank">Statista: Electricity Consumption in India (2023)</a></li>
+        <li><a href="https://www.nrel.gov/international/india-policy-regulatory-readiness.html" target="_blank">NREL: India Energy Storage Potential</a></li>
+        <li><a href="https://spiceroutelegal.com/publications/energy-storage-in-india-an-overview/" target="_blank">Spice Route Legal: Energy Storage in India Overview</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Electricity_sector_in_India" target="_blank">Wikipedia: Electricity Sector in India (March 2023)</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="estimate-container">
+    <h2>Energy Storage Estimations for MV/LV Grid (MWh)</h2>
+    <!-- Add estimation chart or values here if needed -->
+ 
+  
   
   <table class="estimate-table">
       <thead>
@@ -196,7 +194,9 @@
   <h2>2019-2025 Energy Storage Requirement, India</h2>
   <canvas id="energyStorageChart"></canvas>
 </div>
-  
+
+</section>
+</main>
 <footer id="footer" class="footer dark-background">
 
   <div class="footer-top">
@@ -226,19 +226,19 @@
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>Useful Links</h4>
           <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="#"> Home</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#"> About us</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#"> Projects</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#"> Contact</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#"> Privacy policy</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html"> Home</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#about"> About us</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="projects.html"> Projects</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="contact.html"> Contact</a></li>
+            
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Our Services</h4>
+          <h4>Policies and Regulations</h4>
           <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="#"> Renewable Energy</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#"> Grid systems</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="electricity.html"> Electricity Acts</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="renewable.html"> Renewable Energy Policies</a></li>
             <!-- <li><i class="bi bi-chevron-right"></i> <a href="#"> Product Management</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#"> Marketing</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#"> Graphic Design</a></li> -->
@@ -255,11 +255,9 @@
             <div class="sent-message">Your subscription request has been sent. Thank you!</div>
           </form>
         </div>
-
       </div>
     </div>
   </div>
-
   <div class="copyright">
     <div class="container text-center">
       <p>© <span>2025</span> <strong class="px-1 sitename">POSSPOLE ENERGY</strong> <span>All Rights Reserved</span></p>
@@ -281,7 +279,22 @@
 
 <!-- Preloader -->
 <div id="preloader"></div>
-
+<script>document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener("click", function (event) {
+      event.preventDefault();
+      const targetId = this.getAttribute("href").substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+          window.scrollTo({
+              top: targetElement.offsetTop,
+              behavior: "smooth"
+          });
+      } else {
+          window.location.href = "/#" + targetId;
+      }
+  });
+});
+</script>
 <!-- Vendor JS Files -->
 <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="assets/vendor/php-email-form/validate.js"></script>

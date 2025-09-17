@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Seamless Grid Cards</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100vw;
+      height: 100vh;
+      gap: 0; /* No spacing between cards */
+    }
+
+    .card {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    }
+
+    .card-content {
+      position: relative;
+      color: #fff;
+      padding: 20px;
+      z-index: 2;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .read-more {
+      font-size: 13px;
+      color: #fff;
+      text-decoration: none;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid">
+    <div class="card" style="background-image: url('https://source.unsplash.com/600x400/?metal');">
+      <div class="card-content">
+        <div class="card-title">Metals</div>
+        <a href="#" class="read-more">Click to Read More &#x1F5CE;</a>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('https://source.unsplash.com/600x400/?cement');">
+      <div class="card-content">
+        <div class="card-title">Cement</div>
+        <a href="#" class="read-more">Click to Read More &#x1F5CE;</a>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('https://source.unsplash.com/600x400/?textiles');">
+      <div class="card-content">
+        <div class="card-title">Textiles</div>
+        <a href="#" class="read-more">Click to Read More &#x1F5CE;</a>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('https://source.unsplash.com/600x400/?fiber');">
+      <div class="card-content">
+        <div class="card-title">Cellulosic Fibre</div>
+        <a href="#" class="read-more">Click to Read More &#x1F5CE;</a>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('https://source.unsplash.com/600x400/?fashion');">
+      <div class="card-content">
+        <div class="card-title">Fashion</div>
+        <a href="#" class="read-more">Click to Read More &#x1F5CE;</a>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('https://source.unsplash.com/600x400/?family');">
+      <div class="card-content">
+        <div class="card-title">Financial Services</div>
+        <a href="#" class="read-more">Click to Read More &#x1F5CE;</a>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('https://source.unsplash.com/600x400/?tires');">
+      <div class="card-content">
+        <div class="card-title">Carbon Black</div>
+        <a href="#" class="read-more">Click to Read More &#x1F5CE;</a>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('https://source.unsplash.com/600x400/?lab');">
+      <div class="card-content">
+        <div class="card-title">Chemicals</div>
+        <a href="#" class="read-more">Click to Read More &#x1F5CE;</a>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('https://source.unsplash.com/600x400/?mining');">
+      <div class="card-content">
+        <div class="card-title">Mining</div>
+        <a href="#" class="read-more">Click to Read More &#x1F5CE;</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

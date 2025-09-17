@@ -1,127 +1,4 @@
-const projectData = {
-  GovernmentProjects: [
-       { customerName: "GESCOM", natureOfWork: "1KV HT /LT/DTC switch yard work", workLocation: "Gulbarga (Karnataka)", year: 2021 },
-       { customerName: "Indian Railway", natureOfWork: "HT /LT switch yard work", workLocation: "Solapur division (Maharashtra)", year: 2023 },
-       { customerName: "KPTCL", natureOfWork: "SLDC SCADA integration project in substation", workLocation: "Karnataka", year: 2023 }
-   ],
-   OngoingProjects: [
-       { customerName: "Wind world India Ltd", natureOfWork: "110KV Substation AMR SCADA Automation Project", workLocation: "Karnataka", year: 2023 },
-       { customerName: "Suzlon", natureOfWork: "110KV Substation AMR SCADA Automation Project", workLocation: "Karnataka", year: 2023 },
-       { customerName: "BEL", natureOfWork: "110KV Substation AMR SCADA Automation Project", workLocation: "Davangere & Hassan", year: 2023 },
-       { customerName: "HAL", natureOfWork: "110KV Substation AMR SCADA Automation Project", workLocation: "Davangere", year: 2024 },
-       { customerName: "Zuvari Cement", natureOfWork: "HT/LT/DTC line Work", workLocation: "Gulbarga (Karnataka)", year: 2024 },
-       { customerName: "MSPL (Boldota group)", natureOfWork: "Wind energy AMR SCADA Automation Project", workLocation: "Bellary, Davangere & Chitradurga", year: 2024 }
-   ],
-   PrivateProjects: [
-     { customerName: "M/s Arushi Green Energy Pvt Ltd", natureOfWork: "11 KV HT/LT/DTC switch yard work", workLocation: "Bangalore, Karnataka", year: "2020-21" },
-     { customerName: "M/s. Waaree Solar", natureOfWork: "11 KV HT/LT/DTC switch yard work", workLocation: "Bangalore, Karnataka", year: "2019-20" },
-     { customerName: "M/s. Hinren Engineering", natureOfWork: "11 KV HT/LT/DTC switch yard work", workLocation: "Bangalore, Karnataka", year: "2019-20" },
-     { customerName: "M/s. Jakson Energy Pvt. Ltd", natureOfWork: "HT/LT/DTC line Work", workLocation: "Gulbarga (Karnataka)", year: "2021-22" },
-     { customerName: "M/s. EMMVEE Solar System Pvt. Ltd", natureOfWork: "Solar roof top power plant project", workLocation: "Bangalore", year: "2020-21" },
-     { customerName: "M/s. Arushi Green Energy Pvt. Ltd", natureOfWork: "Solar roof top power plant project", workLocation: "Bangalore, Karnataka", year: "2020-21" },
-     { customerName: "M/s. Hinren Engineering", natureOfWork: "Solar roof top power plant project", workLocation: "Bangalore, Karnataka", year: "2020-21" },
-     { customerName: "M/s. SIEMENS", natureOfWork: "HT/LT/DTC line Work, UG Cable laying", workLocation: "Gulbarga, Karnataka", year: "2021-22" },
-     { customerName: "M/s. TATA Power Solar", natureOfWork: "Solar roof top power plant project", workLocation: "Bangalore, Karnataka", year: "2021-22" },
-     { customerName: "M/s. NCC Ltd", natureOfWork: "HT/LT/DTC line Work, UG Cable laying", workLocation: "Chennai, Tamil Nadu", year: "2021-22" },
-     { customerName: "M/s. NCC Ltd", natureOfWork: "HT/LT/DTC line Work, UG Cable laying", workLocation: "Chennai, Tamil Nadu", year: "2022-23" },
-     { customerName: "M/s. BEML", natureOfWork: "Wind energy AMR SCADA Automation Project", workLocation: "Gadag, Karnataka", year: "2022-23" },
-     { customerName: "M/s. Asian Paint", natureOfWork: "Wind energy AMR SCADA Automation Project", workLocation: "Koppal, Karnataka", year: "2022-23" },
-     { customerName: "M/s. Clean Max Solar", natureOfWork: "Solar energy AMR SCADA Automation Project", workLocation: "Bellary, Karnataka", year: "2022-23" },
-     { customerName: "M/s. Kumarswamy Energy Pvt. Ltd", natureOfWork: "Wind energy AMR SCADA Automation Project", workLocation: "Koppal, Karnataka", year: "2022-23" },
-     { customerName: "M/s. Bouroka Power Corporation Ltd", natureOfWork: "Hydel power plant substation work and AMR SCADA Automation Project", workLocation: "Gulbarga, Bellary, Chitradurga & Belagavi", year: "2022-23" },
-     { customerName: "M/s. JSW Energy Ltd", natureOfWork: "400/220KV Substation work and AMR SCADA Automation Project", workLocation: "Bellary, Karnataka", year: "2023-24" },
-     { customerName: "M/s. Shree Cement Ltd", natureOfWork: "Wind energy AMR SCADA Automation Project", workLocation: "Gulbarga / Koppal, Karnataka", year: "2023-24" },
-     { customerName: "M/s. Zuvari Cement Ltd", natureOfWork: "HT/LT/DTC line Work with arrangement of MW temporary power supply from GESCOM for erection of cement plant", workLocation: "Gulbarga, Karnataka", year: "2023-24" },
-     { customerName: "M/s. Ultratech Cement", natureOfWork: "110KV Substation AMR SCADA Automation Project", workLocation: "Koppal, Karnataka", year: "2023-24" },
-     { customerName: "M/s. Nirani Energy Pvt Ltd", natureOfWork: "Wind energy AMR SCADA Automation Project", workLocation: "Gadag, Karnataka", year: "2023-24" },
-     { customerName: "M/s. Grinco Energy", natureOfWork: "Wind energy AMR SCADA Automation Project", workLocation: "Koppal, Karnataka", year: "2023-24" },
-     { customerName: "M/s. ITC Ltd", natureOfWork: "Wind energy AMR SCADA Automation Project", workLocation: "Belagavi & Bellari, Karnataka", year: "2023-24" },
-     { customerName: "M/s. Wind Energy Corporation Pvt. Ltd", natureOfWork: "Wind energy AMR SCADA Automation Project", workLocation: "Gulbarga, Karnataka", year: "2023-24" },
-     { customerName: "M/s. Patanjali Food Product", natureOfWork: "Wind energy AMR SCADA Automation Project", workLocation: "Raichur, Karnataka", year: "2023-24" }
- ]
- 
- };
- 
- 
- // Function to Show the Modal with Data
- function showTable(type) {
-   const tableBody = document.getElementById("tableBody");
-   const tableTitle = document.getElementById("tableTitle");
-   const modal = document.getElementById("popupModal");
- 
-   if (!projectData[type] || projectData[type].length === 0) {
-       console.warn("No data found for:", type);
-       return;
-   }
- 
-   tableTitle.innerText = type.replace(/([A-Z])/g, " $1").trim(); // Format title
- 
-   // Create rows efficiently using map().join("")
-   tableBody.innerHTML = projectData[type].map(project => `
-       <tr>
-           <td>${project.customerName}</td>
-           <td>${project.natureOfWork}</td>
-           <td>${project.workLocation}</td>
-           <td>${project.year}</td>
-       </tr>
-   `).join("");
- 
-   // Show the modal
-   modal.style.display = "flex";
- }
- 
- // Function to Close the Modal
- function closeModal() {
-   document.getElementById("popupModal").style.display = "none";
- }
- 
- // Close the modal if user clicks outside the content
- document.addEventListener("click", function (event) {
-   const modal = document.getElementById("popupModal");
-   const modalContent = modal.querySelector(".modal-content");
-   
-   if (event.target === modal) {
-       closeModal();
-   }
- });
- 
- // Ensure the modal is hidden on page load
- document.addEventListener("DOMContentLoaded", function () {
-   document.getElementById("popupModal").style.display = "none";
- 
-   document.querySelectorAll(".dropdown > a").forEach((dropdownLink) => {
-       dropdownLink.addEventListener("click", function (event) {
-           event.preventDefault(); // Prevent default anchor behavior
- 
-           let dropdownMenu = this.nextElementSibling; // Get the dropdown menu (ul)
-           let parentDropdown = this.parentElement; // Get the parent <li>
- 
-           let isOpen = parentDropdown.classList.contains("active");
- 
-           // Close other open dropdowns
-           document.querySelectorAll(".dropdown").forEach((item) => {
-               if (item !== parentDropdown) {
-                   item.classList.remove("active");
-               }
-           });
- 
-           // Toggle the clicked dropdown
-           parentDropdown.classList.toggle("active", !isOpen);
-       });
-   });
- 
-   // Close dropdowns when clicking outside
-   document.addEventListener("click", function (event) {
-       let isClickInside = event.target.closest(".navmenu");
-       if (!isClickInside) {
-           document.querySelectorAll(".dropdown").forEach((item) => {
-               item.classList.remove("active");
-           });
-       }
-   });
- });
- 
- 
+
    const searchContainer = document.querySelector(".search-container");
    const searchBar = document.querySelector(".search-input"); // Updated to select by class
    const suggestionsBox = document.createElement("div");
@@ -143,6 +20,8 @@ const projectData = {
      { name: "Grid Systems", id: "grid-systems" },
      { name: "Renewable Energy", id: "renewable-energy" },
      { name: "Policies and Regulations", id: "policies-regulations" }
+
+
    ];
  
    // Expand search bar when clicked
@@ -217,55 +96,56 @@ const projectData = {
  }
  
  // Apply only on index.html
- document.addEventListener('scroll', toggleScrolled);
- window.addEventListener('load', toggleScrolled);
- 
-   /**
-    * Mobile nav toggle
-    */
-   const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
- 
-   function mobileNavToogle() {
-     document.querySelector('body').classList.toggle('mobile-nav-active');
-     mobileNavToggleBtn.classList.toggle('bi-list');
-     mobileNavToggleBtn.classList.toggle('bi-x');
-   }
- 
-   if (mobileNavToggleBtn) {
-     mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-   }
- 
-   /**
-    * Hide mobile nav on same-page/hash links
-    */
-   document.querySelectorAll('#navmenu a').forEach(navmenu => {
-     navmenu.addEventListener('click', (event) => {
-       const href = navmenu.getAttribute("href");
- 
-       // Prevent scrolling to top if the link is for another page
-       if (href === "#" || href === "/") {
-         event.preventDefault();
-       }
- 
-       // Close mobile nav if active
-       if (document.querySelector('.mobile-nav-active')) {
-         mobileNavToogle();
-       }
-     });
-   });
- 
-   /**
-    * Toggle mobile nav dropdowns
-    */
-   document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-     navmenu.addEventListener('click', function(e) {
-       e.preventDefault();
-       this.parentNode.classList.toggle('active');
-       this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-       e.stopImmediatePropagation();
-     });
-   });
- 
+document.addEventListener('DOMContentLoaded', function () {
+  const isIndexPage = document.body.getAttribute("data-page") === "index";
+
+  // Apply scroll effect only on index.html
+  if (isIndexPage) {
+    document.addEventListener('scroll', toggleScrolled);
+    window.addEventListener('load', toggleScrolled);
+  }
+
+  /**
+   * Mobile nav toggle
+   */
+  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+  const body = document.querySelector('body');
+
+  function mobileNavToggle() {
+    console.log("Hamburger clicked!"); // Debugging
+    body.classList.toggle('mobile-nav-active');
+    mobileNavToggleBtn.classList.toggle('bi-list');
+    mobileNavToggleBtn.classList.toggle('bi-x');
+
+    // Ensure menu becomes visible immediately
+    const navMenu = document.querySelector('.navmenu');
+    if (body.classList.contains('mobile-nav-active')) {
+      navMenu.style.display = "block";
+    } else {
+      navMenu.style.display = "none";
+    }
+  }
+
+  if (mobileNavToggleBtn) {
+    mobileNavToggleBtn.addEventListener('click', mobileNavToggle);
+  }
+
+
+
+  /**
+   * Toggle mobile nav dropdowns
+   */
+  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(dropdown => {
+    dropdown.addEventListener('click', function (e) {
+      e.preventDefault();
+      console.log("Dropdown clicked!"); // Debugging
+      this.parentNode.classList.toggle('active');
+      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
+      e.stopImmediatePropagation();
+    });
+  });
+});
+
    /**
     * Preloader
     */
@@ -454,10 +334,10 @@ $(document).ready(function() {
       }
   });
 });
-
-document.addEventListener("DOMContentLoaded", function() {
-  const ctx = document.getElementById('sectorChart').getContext('2d');
-  new Chart(ctx, {
+document.addEventListener("DOMContentLoaded", function () {
+  // Chart 1: Sector Chart
+  const sectorCtx = document.getElementById('sectorChart').getContext('2d');
+  new Chart(sectorCtx, {
       type: 'bar',
       data: {
           labels: ["Solar Power", "Wind Power", "Bio Energy", "Small Hydro", "Hybrid/RTC", "Large Hydro"],
@@ -486,29 +366,49 @@ document.addEventListener("DOMContentLoaded", function() {
       },
       options: {
           responsive: true,
+          interaction: {
+              mode: null
+          },
+          plugins: {
+              tooltip: {
+                  enabled: false
+              },
+              legend: {
+                  display: true,
+                  position: 'top'
+              }
+          },
+          animation: false,
           scales: {
               y: {
-                  beginAtZero: true
+                  beginAtZero: true,
+                  title: {
+                      display: true,
+                      text: 'Capacity (GW)'
+                  }
+              },
+              x: {
+                  title: {
+                      display: true,
+                      text: 'Energy Sector'
+                  }
               }
           }
       }
   });
-});
-document.addEventListener("DOMContentLoaded", function () {
-  // Extracting data from the table
+
+  // Chart 2: Solar Table Chart
   const labels = [];
   const data = [];
-  
   document.querySelectorAll("#solarTable tbody tr").forEach(row => {
-      const state = row.cells[1].innerText; // State name
-      const potential = parseFloat(row.cells[2].innerText); // Solar potential value
+      const state = row.cells[1].innerText;
+      const potential = parseFloat(row.cells[2].innerText);
       labels.push(state);
       data.push(potential);
   });
 
-  // Creating the chart
-  const ctx = document.getElementById('solarChart').getContext('2d');
-  new Chart(ctx, {
+  const solarCtx = document.getElementById('solarChart').getContext('2d');
+  new Chart(solarCtx, {
       type: 'bar',
       data: {
           labels: labels,
@@ -522,121 +422,182 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       options: {
           responsive: true,
+          interaction: {
+              mode: null
+          },
+          plugins: {
+              tooltip: {
+                  enabled: false
+              },
+              legend: {
+                  display: true,
+                  position: 'top'
+              }
+          },
+          animation: false,
           scales: {
               y: {
-                  beginAtZero: true
-              }
-          }
-      }
-  });
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-  const ctx = document.getElementById('sectorChart').getContext('2d');
-  const sectorChart = new Chart(ctx, {
-      type: 'bar',
-      data: {
-          labels: ["Solar Power", "Wind Power", "Bio Energy", "Small Hydro", "Hybrid/RTC", "Large Hydro"],
-          datasets: [
-              {
-                  label: "Installed Capacity (GW)",
-                  data: [63.30, 41.93, 10.73, 4.94, 0, 46.85],
-                  backgroundColor: "#4CAF50"
+                  beginAtZero: true,
+                  title: {
+                      display: true,
+                      text: 'Potential (GWp)'
+                  }
               },
-              {
-                  label: "Under Implementation (GW)",
-                  data: [51.13, 12.93, 0, 0.54, 0, 14.15],
-                  backgroundColor: "#2196F3"
-              },
-              {
-                  label: "Tendered (GW)",
-                  data: [20.34, 1.20, 0, 0, 11.06, 0],
-                  backgroundColor: "#FFC107"
-              },
-              {
-                  label: "Total Installed/Pipeline (GW)",
-                  data: [134.77, 56.06, 10.73, 5.48, 11.06, 61.00],
-                  backgroundColor: "#9C27B0"
-              }
-          ]
-      },
-      options: {
-          responsive: true,
-          scales: {
-              y: {
-                  beginAtZero: true
-              }
-          }
-      }
-  });
-});
-document.addEventListener("DOMContentLoaded", function() {
-  const ctx = document.getElementById('estimateChart').getContext('2d');
-  new Chart(ctx, {
-      type: 'bar',
-      data: {
-          labels: ["Solar Power", "Wind Power", "Bio Energy", "Small Hydro", "Hybrid/RTC", "Large Hydro"],
-          datasets: [
-              {
-                  label: "Installed Capacity (GW)",
-                  data: [63.30, 41.93, 10.73, 4.94, 0, 46.85],
-                  backgroundColor: "#4CAF50"
-              },
-              {
-                  label: "Under Implementation (GW)",
-                  data: [51.13, 12.93, 0, 0.54, 0, 14.15],
-                  backgroundColor: "#2196F3"
-              },
-              {
-                  label: "Tendered (GW)",
-                  data: [20.34, 1.20, 0, 0, 11.06, 0],
-                  backgroundColor: "#FFC107"
-              },
-              {
-                  label: "Total Installed/Pipeline (GW)",
-                  data: [134.77, 56.06, 10.73, 5.48, 11.06, 61.00],
-                  backgroundColor: "#9C27B0"
-              }
-          ]
-      },
-      options: {
-          responsive: true,
-          scales: {
-              y: {
-                  beginAtZero: true
+              x: {
+                  title: {
+                      display: true,
+                      text: 'States'
+                  }
               }
           }
       }
   });
 });
 document.addEventListener("DOMContentLoaded", function () {
-  const canvas = document.getElementById("energyStorageChart");
-  
-  if (canvas) {
-      const ctx = canvas.getContext("2d");
+  const ctx = document.getElementById('sectorChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ["Solar Power", "Wind Power", "Bio Energy", "Small Hydro", "Hybrid/RTC", "Large Hydro"],
+      datasets: [
+        {
+          label: "Installed Capacity (GW)",
+          data: [63.30, 41.93, 10.73, 4.94, 0, 46.85],
+          backgroundColor: "#4CAF50"
+        },
+        {
+          label: "Under Implementation (GW)",
+          data: [51.13, 12.93, 0, 0.54, 0, 14.15],
+          backgroundColor: "#2196F3"
+        },
+        {
+          label: "Tendered (GW)",
+          data: [20.34, 1.20, 0, 0, 11.06, 0],
+          backgroundColor: "#FFC107"
+        },
+        {
+          label: "Total Installed/Pipeline (GW)",
+          data: [134.77, 56.06, 10.73, 5.48, 11.06, 61.00],
+          backgroundColor: "#9C27B0"
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: {
+        mode: null
+      },
+      plugins: {
+        tooltip: {
+          enabled: false
+        },
+        legend: {
+          display: true,
+          position: 'top'
+        }
+      },
+      animation: false,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+});
 
-      new Chart(ctx, {
-          type: 'doughnut',
-          data: {
-              labels: ["Inverter", "Telecom", "UPS", "Grid-Scale Solar", "Distribution Utility ESS", "BTM Rooftop Solar", "Grid-Scale Wind", "HVAC/R", "Diesel Replacement", "Fast Response AS", "Microgrids"],
-              datasets: [{
-                  data: [44, 19, 15, 7, 5, 3, 3, 2, 1, 1, 0],
-                  backgroundColor: [
-                      "#003f5c", "#2f4b7c", "#665191", "#a05195", "#d45087", 
-                      "#f95d6a", "#ff7c43", "#ffa600", "#66c2a5", "#fc8d62", "#8da0cb"
-                  ]
-              }]
+document.addEventListener("DOMContentLoaded", function () {
+  const ctx = document.getElementById('estimateChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ["Solar Power", "Wind Power", "Bio Energy", "Small Hydro", "Hybrid/RTC", "Large Hydro"],
+      datasets: [
+        {
+          label: "Installed Capacity (GW)",
+          data: [63.30, 41.93, 10.73, 4.94, 0, 46.85],
+          backgroundColor: "#4CAF50"
+        },
+        {
+          label: "Under Implementation (GW)",
+          data: [51.13, 12.93, 0, 0.54, 0, 14.15],
+          backgroundColor: "#2196F3"
+        },
+        {
+          label: "Tendered (GW)",
+          data: [20.34, 1.20, 0, 0, 11.06, 0],
+          backgroundColor: "#FFC107"
+        },
+        {
+          label: "Total Installed/Pipeline (GW)",
+          data: [134.77, 56.06, 10.73, 5.48, 11.06, 61.00],
+          backgroundColor: "#9C27B0"
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: {
+        mode: null
+      },
+      plugins: {
+        tooltip: {
+          enabled: false
+        },
+        legend: {
+          display: true,
+          position: 'top'
+        }
+      },
+      animation: false,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  const canvas = document.getElementById("energyStorageChart");
+
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: [
+          "Inverter", "Telecom", "UPS", "Grid-Scale Solar", "Distribution Utility ESS",
+          "BTM Rooftop Solar", "Grid-Scale Wind", "HVAC/R", "Diesel Replacement",
+          "Fast Response AS", "Microgrids"
+        ],
+        datasets: [{
+          data: [44, 19, 15, 7, 5, 3, 3, 2, 1, 1, 0],
+          backgroundColor: [
+            "#003f5c", "#2f4b7c", "#665191", "#a05195", "#d45087",
+            "#f95d6a", "#ff7c43", "#ffa600", "#66c2a5", "#fc8d62", "#8da0cb"
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        interaction: {
+          mode: null
+        },
+        plugins: {
+          tooltip: {
+            enabled: false
           },
-          options: {
-              responsive: true,
-              plugins: {
-                  legend: {
-                      position: 'bottom'
-                  }
-              }
+          legend: {
+            position: 'bottom'
           }
-      });
+        },
+        animation: false
+      }
+    });
   } else {
-      console.error("Canvas element not found!");
+    console.error("Canvas element not found!");
   }
 });
